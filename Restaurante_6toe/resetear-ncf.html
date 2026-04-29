@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resetear NCF - Hadaria</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #1B5E20 0%, #2E7D32 100%);
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 400px;
+        }
+        h1 {
+            color: #2E7D32;
+            margin-bottom: 20px;
+        }
+        .status {
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .success {
+            background: #C8E6C9;
+            color: #1B5E20;
+        }
+        button {
+            background: #2E7D32;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            background: #1B5E20;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.4);
+        }
+        .info {
+            background: #E3F2FD;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            color: #1565C0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Resetear Contador NCF</h1>
+        <div class="info">
+            <p>Esta herramienta resetea el contador de NCF a 1.</p>
+            <p>El próximo pedido tendrá NCF: <strong>B02-00000001</strong></p>
+        </div>
+        <div id="status"></div>
+        <button onclick="resetear()">Resetear a 1</button>
+        <button onclick="window.location.href='admin.html'" style="background: #666;">Ir al Panel Admin</button>
+    </div>
+
+    <script>
+        function resetear() {
+            localStorage.setItem('contadorNCF', '1');
+            document.getElementById('status').innerHTML = '<div class="status success">✅ Contador reseteado a 1<br>El próximo NCF será: B02-00000001</div>';
+        }
+
+        // Mostrar el contador actual al cargar
+        window.onload = function() {
+            const contador = localStorage.getItem('contadorNCF') || 'No configurado';
+            const proximoNCF = contador !== 'No configurado' ? 'B02-' + String(contador).padStart(8, '0') : 'B02-00000001';
+            document.getElementById('status').innerHTML = '<div class="info"><strong>Contador actual:</strong> ' + contador + '<br><strong>Próximo NCF:</strong> ' + proximoNCF + '</div>';
+        };
+    </script>
+</body>
+</html>

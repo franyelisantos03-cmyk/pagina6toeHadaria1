@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Hadaria</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌿 Panel de Administración - Hadaria 🌿</h1>
+            <p>Gestión de Pedidos</p>
+            <button onclick="window.location.href='index.html'" style="position: absolute; top: 20px; right: 20px; background: linear-gradient(135deg, #6B4423 0%, #8B5A3C 100%); color: white; border: none; padding: 12px 25px; border-radius: 50px; cursor: pointer; font-size: 16px; box-shadow: 0 0 15px rgba(107, 68, 35, 0.5); transition: all 0.3s ease; font-weight: 600; white-space: nowrap;">
+                ← Volver al Inicio
+            </button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Total Pedidos</h3>
+                <div class="number" id="totalPedidos">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Pedidos Hoy</h3>
+                <div class="number" id="pedidosHoy">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Ventas</h3>
+                <div class="number" id="totalVentas">$0</div>
+            </div>
+        </div>
+
+        <div class="controles">
+            <h2 style="color: #8BC34A;">Pedidos Recientes</h2>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn btn-secondary" onclick="cargarPedidos()">🔄 Actualizar</button>
+                <button class="btn btn-secondary" onclick="resetearContadorNCF()" style="background: linear-gradient(135deg, #d32f2f 0%, #f44336 100%);">🔄 Resetear NCF a 1</button>
+                <button class="btn btn-secondary" onclick="eliminarTodosPedidos()" style="background: linear-gradient(135deg, #b71c1c 0%, #c62828 100%);">🗑️ Eliminar Todos</button>
+            </div>
+        </div>
+
+        <div class="pedidos-lista" id="pedidosLista">
+            <div class="empty-state">
+                <h3>Cargando pedidos...</h3>
+                <p>Por favor espera un momento</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
